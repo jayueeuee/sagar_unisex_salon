@@ -17,8 +17,11 @@ export function SafeImage({
   loading = 'lazy',
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
+  const isSafeSrc =
+    typeof src === 'string' &&
+    (src.startsWith('https://') || (src.startsWith('/') && !src.startsWith('//')));
 
-  if (failed || !src) {
+  if (failed || !isSafeSrc) {
     return (
       <div
         className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#20201F] via-[#1C1B1B] to-[#083B5E]/40 text-[#D0C5AF] p-4 text-center ${className}`}

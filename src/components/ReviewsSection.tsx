@@ -7,7 +7,7 @@ export function ReviewsSection() {
       id="reviews"
       className="py-16 md:py-24 bg-[#131313] border-b border-[#4D4635]/50"
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col gap-12">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 flex flex-col gap-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <p className="font-['Lato'] text-xs font-bold uppercase tracking-[0.12em] text-[#F2CA50]">

@@ -4,7 +4,7 @@ import { SafeImage } from './SafeImage';
 export function Footer() {
   return (
     <footer className="bg-[#0E0E0E] border-t border-[#4D4635]/70 pt-16 pb-28 sm:pb-20">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 grid grid-cols-1 md:grid-cols-3 gap-10">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-3.5">
             <SafeImage
@@ -63,7 +63,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8 mt-12 pt-6 border-t border-[#4D4635]/40 flex flex-wrap items-center justify-between gap-4">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 mt-12 pt-6 border-t border-[#4D4635]/40 flex flex-wrap items-center justify-between gap-4">
         <p className="font-['Lato'] text-xs text-[#99907C]">
           © 2026 {SALON_CONTACT.brandName}. All rights reserved.
         </p>

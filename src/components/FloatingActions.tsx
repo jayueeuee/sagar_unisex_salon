@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { ArrowUp, Phone } from 'lucide-react';
-import { SALON_CONTACT } from '../data/salonData';
+import { BOOKING_SERVICES, SALON_CONTACT } from '../data/salonData';
 import { InstagramIcon, WhatsAppIcon } from './BrandIcons';
 
 interface FloatingActionsProps {
@@ -17,8 +17,11 @@ export function FloatingActions({ selectedService }: FloatingActionsProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const waMessage = selectedService
-    ? `Hello Sagar's Unisex Salon, I would like to book an appointment for ${selectedService}.`
+  const safeService = BOOKING_SERVICES.includes(selectedService)
+    ? selectedService
+    : '';
+  const waMessage = safeService
+    ? `Hello Sagar's Unisex Salon, I would like to book an appointment for ${safeService}.`
     : "Hello Sagar's Unisex Salon, I would like to book an appointment.";
 
   const waUrl = `https://wa.me/${SALON_CONTACT.phoneDigits}?text=${encodeURIComponent(

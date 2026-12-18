@@ -23,7 +23,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#131313] text-[#E5E2E1]">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#131313] text-[#E5E2E1]">
       <Header />
       <main>
         <Hero />

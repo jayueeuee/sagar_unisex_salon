@@ -15,7 +15,7 @@ export function ContactSection() {
       id="contact"
       className="py-16 md:py-24 bg-[#131313] border-b border-[#4D4635]/50"
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
         {/* Direct Contact */}
         <div className="lg:col-span-5 flex flex-col gap-6">
           <div>
@@ -148,6 +148,7 @@ export function ContactSection() {
                 src={SALON_CONTACT.mapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
+                sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                 allowFullScreen
                 className="w-full h-full min-h-[340px] border-0 block"
               />

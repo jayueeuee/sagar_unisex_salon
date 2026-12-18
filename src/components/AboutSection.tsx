@@ -8,9 +8,9 @@ export function AboutSection() {
       id="about"
       className="py-16 md:py-24 bg-[#131313] border-b border-[#4D4635]/50"
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Certification Portrait */}
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 xl:col-span-4">
           <div className="rounded-md overflow-hidden border border-[#F2CA50]/40 bg-[#1C1B1B]">
             <SafeImage
               src={BRAND_ASSETS.founderCertification}
@@ -32,7 +32,7 @@ export function AboutSection() {
         </div>
 
         {/* Story & Highlights */}
-        <div className="lg:col-span-7 flex flex-col gap-6">
+        <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-6">
           <div className="flex items-center gap-4">
             <SafeImage
               src={BRAND_ASSETS.logo}
@@ -49,14 +49,14 @@ export function AboutSection() {
             </div>
           </div>
 
-          <p className="font-['Lato'] text-base leading-[1.65] text-[#D0C5AF] max-w-2xl text-pretty">
+          <p className="font-['Lato'] text-base leading-[1.65] text-[#D0C5AF] max-w-3xl text-pretty">
             Sagar&apos;s Unisex Salon was founded with a singular vision: to deliver
             international-grade hair, skin, and bridal artistry in an atmosphere of
             refined comfort for both men and women. Every consultation begins with
             listening closely to your personal style, hair texture, and occasion.
           </p>
 
-          <p className="font-['Lato'] text-base leading-[1.65] text-[#D0C5AF] max-w-2xl text-pretty">
+          <p className="font-['Lato'] text-base leading-[1.65] text-[#D0C5AF] max-w-3xl text-pretty">
             Backed by certified training in advanced keratin, hair botox, and modern
             color chemistry, our studio pairs proven techniques with disciplined
             hygiene and attentive hospitality.

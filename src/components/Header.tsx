@@ -16,20 +16,20 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-[#0E0E0E]/95 backdrop-blur-sm border-b border-[#4D4635]/70">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-8">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 h-16 sm:h-[76px] flex items-center justify-between gap-4 sm:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <a
           href="#home"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2CA50] rounded-sm whitespace-nowrap shrink-0"
+          className="flex items-center gap-2.5 sm:gap-3 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2CA50] rounded-sm whitespace-nowrap shrink-0 min-w-0"
         >
           <SafeImage
             src={BRAND_ASSETS.logo}
             alt="Sagar's Unisex Salon logo"
-            className="h-10 sm:h-11 w-auto object-contain rounded-sm shrink-0"
+            className="h-9 sm:h-11 w-auto object-contain rounded-sm shrink-0"
             loading="eager"
           />
-          <span className="font-['Cormorant'] text-xl sm:text-2xl font-semibold text-[#F2CA50] tracking-wide whitespace-nowrap shrink-0">
+          <span className="font-['Cormorant'] text-lg sm:text-2xl font-semibold text-[#F2CA50] tracking-wide whitespace-nowrap truncate">
             {SALON_CONTACT.brandName}
           </span>
         </a>

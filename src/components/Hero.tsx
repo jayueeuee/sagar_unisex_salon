@@ -78,7 +78,7 @@ export function Hero() {
       />
 
       {/* Exact Hero Promotional Banner */}
-      <div className="relative w-full pt-4 sm:pt-6 pb-2 sm:pb-4 px-4 md:px-8 z-10 max-w-7xl mx-auto">
+      <div className="relative w-full pt-4 sm:pt-6 pb-2 sm:pb-4 px-4 sm:px-6 lg:px-10 xl:px-12 z-10">
         <div className="relative rounded-md overflow-hidden border border-[#F2CA50]/40 bg-[#0E0E0E]">
           <SafeImage
             src={BRAND_ASSETS.heroBanner}
@@ -91,7 +91,7 @@ export function Hero() {
       </div>
 
       {/* Editorial Headline & Primary CTAs */}
-      <div className="relative z-20 max-w-5xl mx-auto px-4 md:px-8 pb-10 sm:pb-16 pt-4 sm:pt-6 text-center flex flex-col items-center gap-4 sm:gap-6 animate-fade-up">
+      <div className="relative z-20 w-full px-4 sm:px-6 lg:px-10 xl:px-12 pb-10 sm:pb-16 pt-4 sm:pt-6 text-center flex flex-col items-center gap-4 sm:gap-6 animate-fade-up">
         <div className="inline-flex items-center gap-2 text-[#F2CA50] text-xs font-bold uppercase tracking-[0.14em]">
           <Crown className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Unisex Salon</span>
@@ -105,7 +105,7 @@ export function Hero() {
           Look Good... <span className="text-[#F2CA50]">Feel Great...</span>
         </h1>
 
-        <p className="font-['Lato'] text-base leading-[1.65] text-[#D0C5AF] max-w-2xl text-pretty">
+        <p className="font-['Lato'] text-base leading-[1.65] text-[#D0C5AF] max-w-3xl text-pretty">
           Experience Luxury. Experience Confidence. Precision haircuts, signature
           grooming, luminous hair color, and bespoke bridal artistry crafted in a
           calm, refined sanctuary.
