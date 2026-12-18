@@ -66,7 +66,7 @@ export const SALON_CONTACT = {
 };
 
 export const BRAND_ASSETS = {
-  logo: 'https://lh3.googleusercontent.com/aida/ALJJyrAs-5_mwjT6QEaoCcFHVqoeiUG5HnmvTRn5V9WDw5iDvIvXE38U9BsHPA4cMA8mOiOjkYN6naBjvonlOcjyiavNjL6MsuifHdKC6Z3bTt8GU2ESjgtjvy-kjw65OiFzf0GPAHW978_nSc8CGf0vgxSmSVijw851j8G9ySPjXg_x_TVNTuSJDpH98XYUjkS7y2ZI6bpEt6ThobTcPWzpjd8l0v_Vc6SH6T1z35CVLT-e9kG6DfkDh8hDIgQ',
+  logo: '/assets/aistudio/logo1_f338a61c.PNG',
   heroBanner:
     'https://lh3.googleusercontent.com/aida/ALJJyrCB-81nq-nOIZrEo9quxyxCGIVR2DoGzssfgzE60q83ALdmWCFt2L0GvMkILVmAvMuEerQ1vLNE6GXnM57po6rFXaiyNYoZYU2D61pNbEN4n6kjDKeMPDIEOkR9kks8dpyE5qnBjH1fK94b27BtGcqckiOgRP5Z2SjA06ToFOs0PhHLIWs24hj3lVBQezfCP-Pqo-_0zj7HsQrRGl46A8WnkvHaScVN45ga_bSS-zVORrfmwy6SstS5Gw',
   founderCertification:
@@ -427,6 +427,38 @@ export const CLIENT_REVIEWS: ReviewItem[] = [
     service: 'Protein Hair Treatment',
     rating: 5,
     text: 'My frizzy hair felt like silk right after the protein therapy. Sagar explained the aftercare step-by-step and the shine has lasted weeks.',
+    date: 'Dec 2026',
+  },
+  {
+    id: 'rev-4',
+    author: 'Aditya Pawar',
+    service: 'Groom Luxury Package',
+    rating: 5,
+    text: 'Booked the groom package before my wedding and everyone loved the haircut, beard sculpting, and glow facial. Calm atmosphere and genuinely experienced stylists.',
+    date: 'Nov 2026',
+  },
+  {
+    id: 'rev-5',
+    author: 'Aishwarya Shinde',
+    service: 'Keratin & Hair Botox',
+    rating: 5,
+    text: 'Transformed my dry, damaged curls into smooth, healthy hair without losing natural bounce. Hygienic setup and polite staff throughout the appointment.',
+    date: 'Oct 2026',
+  },
+  {
+    id: 'rev-6',
+    author: 'Omkar Jadhav',
+    service: "Men's Facial & Detox",
+    rating: 5,
+    text: 'Tried the charcoal detox facial and scalp spa after a long week. Super relaxing head massage and my skin looked noticeably brighter right away.',
+    date: 'Sep 2026',
+  },
+  {
+    id: 'rev-7',
+    author: 'Neha Patil',
+    service: 'Layered Cut & Blowout',
+    rating: 5,
+    text: 'Best layered haircut I have had in Sangamner. They matched the cut to my face shape and finished with a soft, bouncy blowout that held all day.',
     date: 'Dec 2026',
   },
 ];

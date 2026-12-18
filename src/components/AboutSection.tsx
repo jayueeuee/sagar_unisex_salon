@@ -37,7 +37,7 @@ export function AboutSection() {
             <SafeImage
               src={BRAND_ASSETS.logo}
               alt="Sagar's Unisex Salon Crest"
-              className="w-16 h-16 object-contain rounded-sm border border-[#4D4635] shrink-0"
+              className="w-20 h-20 p-1.5 bg-[#0E0E0E] object-contain rounded-sm border border-[#4D4635] shrink-0"
             />
             <div>
               <p className="font-['Lato'] text-xs font-bold uppercase tracking-[0.12em] text-[#F2CA50]">

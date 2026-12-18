@@ -1,14 +1,27 @@
-import { Star } from 'lucide-react';
+import { useRef } from 'react';
+import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { CLIENT_REVIEWS } from '../data/salonData';
 
 export function ReviewsSection() {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+
+  const handleScroll = (direction: 'prev' | 'next') => {
+    const track = trackRef.current;
+    if (!track) return;
+    const step = Math.min(track.clientWidth * 0.85, 380);
+    track.scrollBy({
+      left: direction === 'prev' ? -step : step,
+      behavior: 'smooth',
+    });
+  };
+
   return (
     <section
       id="reviews"
       className="py-16 md:py-24 bg-[#131313] border-b border-[#4D4635]/50"
     >
-      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 flex flex-col gap-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 flex flex-col gap-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#4D4635]/60 pb-6">
           <div>
             <p className="font-['Lato'] text-xs font-bold uppercase tracking-[0.12em] text-[#F2CA50]">
               Google Reviews Integration
@@ -18,27 +31,51 @@ export function ReviewsSection() {
             </h2>
           </div>
 
-          <div className="inline-flex items-center gap-3.5 px-5 py-3 rounded-md bg-[#20201F] border border-[#4D4635] self-start md:self-auto">
-            <Star
-              className="w-6 h-6 text-[#F2CA50] fill-[#F2CA50] shrink-0"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="font-['Source_Code_Pro'] text-sm font-semibold text-[#E5E2E1] tabular-nums">
-                4.9 / 5.0 · 240+ Reviews
-              </p>
-              <p className="font-['Lato'] text-xs text-[#D0C5AF]">
-                Verified Google Reviews
-              </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="inline-flex items-center gap-3.5 px-5 py-3 rounded-md bg-[#20201F] border border-[#4D4635]">
+              <Star
+                className="w-6 h-6 text-[#F2CA50] fill-[#F2CA50] shrink-0"
+                aria-hidden="true"
+              />
+              <div>
+                <p className="font-['Source_Code_Pro'] text-sm font-semibold text-[#E5E2E1] tabular-nums">
+                  4.9 / 5.0 · 240+ Reviews
+                </p>
+                <p className="font-['Lato'] text-xs text-[#D0C5AF]">
+                  Verified Google Reviews
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5" role="group" aria-label="Scroll Client Testimonials">
+              <button
+                type="button"
+                onClick={() => handleScroll('prev')}
+                aria-label="Scroll reviews left"
+                className="w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#4D4635] bg-[#20201F] text-[#E5E2E1] hover:border-[#F2CA50] hover:text-[#F2CA50] flex items-center justify-center transition-colors duration-200 cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleScroll('next')}
+                aria-label="Scroll reviews right"
+                className="w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#4D4635] bg-[#20201F] text-[#E5E2E1] hover:border-[#F2CA50] hover:text-[#F2CA50] flex items-center justify-center transition-colors duration-200 cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </button>
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <div
+          ref={trackRef}
+          className="gallery-scroll-track flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
+        >
           {CLIENT_REVIEWS.map((review) => (
             <article
               key={review.id}
-              className="h-full bg-[#1C1B1B] border border-[#4D4635] rounded-md p-6 flex flex-col justify-between gap-5"
+              className="shrink-0 w-72 sm:w-80 lg:w-[360px] snap-start bg-[#1C1B1B] border border-[#4D4635] rounded-md p-6 flex flex-col justify-between gap-5 transition-colors duration-200 hover:border-[#F2CA50]"
             >
               <div className="flex flex-col gap-3">
                 <div

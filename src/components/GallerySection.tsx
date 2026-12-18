@@ -257,7 +257,7 @@ export function GallerySection() {
                     src={photo.src}
                     alt={photo.alt}
                     fallbackLabel={photo.title}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
                 <div className="p-4 bg-[#20201F] border-t border-[#4D4635]/50 flex items-center justify-between gap-2">

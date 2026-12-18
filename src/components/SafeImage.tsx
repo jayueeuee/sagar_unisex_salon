@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Scissors } from 'lucide-react';
 
 interface SafeImageProps {
@@ -9,6 +9,19 @@ interface SafeImageProps {
   loading?: 'lazy' | 'eager';
 }
 
+function isAllowedImageSrc(value: string): boolean {
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 export function SafeImage({
   src,
   alt,
@@ -17,9 +30,12 @@ export function SafeImage({
   loading = 'lazy',
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
-  const isSafeSrc =
-    typeof src === 'string' &&
-    (src.startsWith('https://') || (src.startsWith('/') && !src.startsWith('//')));
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  const isSafeSrc = isAllowedImageSrc(src);
 
   if (failed || !isSafeSrc) {
     return (
