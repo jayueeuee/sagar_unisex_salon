@@ -1,0 +1,6 @@
+{
+  "name": "Sagar's Unisex Salon",
+  "description": "Luxury hair styling, beard grooming, bridal makeup, facials, and hair treatments for men and women — Look Good... Feel Great...",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

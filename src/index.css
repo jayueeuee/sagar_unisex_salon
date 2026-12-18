@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-metallic-gold: #D4AF37;
+  --color-champagne-gold: #F2CA50;
+  --color-royal-blue: #083B5E;
+  --color-success: #4CAF50;
+  --color-on-success: #052007;
+  --color-warning: #E9C349;
+  --color-on-warning: #3C2F00;
+  --color-primary: #F2CA50;
+  --color-on-primary: #3C2F00;
+  --color-primary-container: #D4AF37;
+  --color-on-primary-container: #241A00;
+  --color-secondary: #A2CAF5;
+  --color-on-secondary: #003354;
+  --color-secondary-container: #214C70;
+  --color-on-secondary-container: #E8F2FF;
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-background: #131313;
+  --color-on-background: #E5E2E1;
+  --color-surface: #131313;
+  --color-surface-dim: #0E0E0E;
+  --color-surface-bright: #393939;
+  --color-surface-container-lowest: #0E0E0E;
+  --color-surface-container-low: #1C1B1B;
+  --color-surface-container: #20201F;
+  --color-surface-container-high: #2A2A2A;
+  --color-surface-container-highest: #353535;
+  --color-on-surface: #E5E2E1;
+  --color-on-surface-variant: #D0C5AF;
+  --color-outline: #99907C;
+  --color-outline-variant: #4D4635;
+  --color-scrim: #000000;
+
+  --font-display: "Cormorant", Georgia, serif;
+  --font-headline: "Cormorant", Georgia, serif;
+  --font-body: "Lato", system-ui, -apple-system, sans-serif;
+  --font-title: "Lato", system-ui, -apple-system, sans-serif;
+  --font-label: "Lato", system-ui, -apple-system, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #131313;
+    color: #E5E2E1;
+    font-family: "Lato", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #131313;
+    color: #E5E2E1;
+    overflow-x: hidden;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.84) sepia(0.35) saturate(3) hue-rotate(5deg);
+    cursor: pointer;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes balloonRise {
+  0% {
+    opacity: 0;
+    transform: translateY(32px) scale(0.6);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes balloonFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.fab-balloon {
+  animation:
+    balloonRise 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) var(--fab-enter-delay, 0.1s) both,
+    balloonFloat 3.6s ease-in-out var(--fab-float-delay, 1s) infinite;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease;
+  will-change: transform;
+}
+
+.fab-balloon:hover,
+.fab-balloon:focus-visible {
+  animation-play-state: paused;
+  transform: translateY(-4px) scale(1.08);
+}
+
+.fab-balloon:active {
+  transform: translateY(-1px) scale(0.96);
+}
+
+.gallery-scroll-track {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.45) rgba(28, 27, 27, 0.6);
+}
+
+.gallery-scroll-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.gallery-scroll-track::-webkit-scrollbar-track {
+  background: rgba(28, 27, 27, 0.6);
+  border-radius: 9999px;
+}
+
+.gallery-scroll-track::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.45);
+  border-radius: 9999px;
+}
+
+.gallery-scroll-track::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 202, 80, 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .fab-balloon {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
