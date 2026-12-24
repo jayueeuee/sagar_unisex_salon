@@ -15,7 +15,7 @@ export function AboutSection() {
             <SafeImage
               src={BRAND_ASSETS.founderCertification}
               alt="Sagar's Unisex Salon founder receiving professional hair and beauty certification"
-              className="w-full h-auto object-cover aspect-[4/5]"
+              className="w-full h-auto object-cover object-top aspect-[4/5]"
             />
             <div className="p-4 bg-[#20201F] border-t border-[#4D4635]/60 flex items-center justify-between gap-4">
               <div className="flex items-center gap-2.5 min-w-0">

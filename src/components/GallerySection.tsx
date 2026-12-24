@@ -17,12 +17,6 @@ import {
 } from '../data/salonData';
 import { SafeImage } from './SafeImage';
 
-const ALL_GALLERY_ITEMS: GalleryItem[] = [
-  ...MENS_REELS,
-  ...WOMENS_REELS,
-  ...GALLERY_PHOTOS,
-];
-
 interface VideoReelRowProps {
   title: string;
   items: GalleryItem[];
@@ -124,7 +118,20 @@ function VideoReelRow({ title, items, icon, onOpen }: VideoReelRowProps) {
 
 export function GallerySection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [failedPhotoIds, setFailedPhotoIds] = useState<string[]>([]);
   const photoTrack = useRef<HTMLDivElement | null>(null);
+
+  const handlePhotoError = (photoId: string) => {
+    setFailedPhotoIds((prev) => (prev.includes(photoId) ? prev : [...prev, photoId]));
+  };
+
+  const filteredPhotos = GALLERY_PHOTOS.filter((p) => !failedPhotoIds.includes(p.id));
+  const visiblePhotos = filteredPhotos.length > 0 ? filteredPhotos : GALLERY_PHOTOS;
+  const visibleGalleryItems: GalleryItem[] = [
+    ...MENS_REELS,
+    ...WOMENS_REELS,
+    ...visiblePhotos,
+  ];
 
   const scrollPhotos = (dir: 'prev' | 'next') => {
     const el = photoTrack.current;
@@ -134,14 +141,14 @@ export function GallerySection() {
   };
 
   const openLightbox = (item: GalleryItem) => {
-    const idx = ALL_GALLERY_ITEMS.findIndex((i) => i.id === item.id);
+    const idx = visibleGalleryItems.findIndex((i) => i.id === item.id);
     setActiveIndex(idx >= 0 ? idx : 0);
   };
 
   const closeLightbox = () => setActiveIndex(null);
 
   const activeItem =
-    activeIndex !== null ? ALL_GALLERY_ITEMS[activeIndex] : null;
+    activeIndex !== null ? visibleGalleryItems[activeIndex] ?? null : null;
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -150,19 +157,19 @@ export function GallerySection() {
         setActiveIndex(null);
       } else if (e.key === 'ArrowRight') {
         setActiveIndex((prev) =>
-          prev === null ? null : (prev + 1) % ALL_GALLERY_ITEMS.length
+          prev === null ? null : (prev + 1) % visibleGalleryItems.length
         );
       } else if (e.key === 'ArrowLeft') {
         setActiveIndex((prev) =>
           prev === null
             ? null
-            : (prev - 1 + ALL_GALLERY_ITEMS.length) % ALL_GALLERY_ITEMS.length
+            : (prev - 1 + visibleGalleryItems.length) % visibleGalleryItems.length
         );
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeIndex]);
+  }, [activeIndex, visibleGalleryItems.length]);
 
   return (
     <section
@@ -214,7 +221,7 @@ export function GallerySection() {
 
             <div className="flex items-center gap-3">
               <span className="font-['Lato'] text-xs font-bold uppercase tracking-[0.06em] text-[#D0C5AF]">
-                {GALLERY_PHOTOS.length} Featured Looks
+                {visiblePhotos.length} Featured Looks
               </span>
               <div
                 className="flex items-center gap-1.5"
@@ -245,7 +252,7 @@ export function GallerySection() {
             ref={photoTrack}
             className="gallery-scroll-track flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
           >
-            {GALLERY_PHOTOS.map((photo) => (
+            {visiblePhotos.map((photo) => (
               <button
                 key={photo.id}
                 type="button"
@@ -257,6 +264,7 @@ export function GallerySection() {
                     src={photo.src}
                     alt={photo.alt}
                     fallbackLabel={photo.title}
+                    onLoadError={() => handlePhotoError(photo.id)}
                     className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
@@ -293,7 +301,7 @@ export function GallerySection() {
                   {activeItem.caption}
                 </p>
                 <p className="font-['Source_Code_Pro'] text-xs text-[#99907C] tabular-nums mt-0.5">
-                  {activeIndex + 1} / {ALL_GALLERY_ITEMS.length}
+                  {activeIndex + 1} / {visibleGalleryItems.length}
                 </p>
               </div>
               <button
@@ -332,8 +340,8 @@ export function GallerySection() {
                 aria-label="Previous gallery item"
                 onClick={() =>
                   setActiveIndex(
-                    (activeIndex - 1 + ALL_GALLERY_ITEMS.length) %
-                      ALL_GALLERY_ITEMS.length
+                    (activeIndex - 1 + visibleGalleryItems.length) %
+                      visibleGalleryItems.length
                   )
                 }
                 className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#1C1B1B]/90 border border-[#4D4635] text-[#E5E2E1] hover:border-[#F2CA50] hover:text-[#F2CA50] flex items-center justify-center transition-colors cursor-pointer"
@@ -345,7 +353,7 @@ export function GallerySection() {
                 type="button"
                 aria-label="Next gallery item"
                 onClick={() =>
-                  setActiveIndex((activeIndex + 1) % ALL_GALLERY_ITEMS.length)
+                  setActiveIndex((activeIndex + 1) % visibleGalleryItems.length)
                 }
                 className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#1C1B1B]/90 border border-[#4D4635] text-[#E5E2E1] hover:border-[#F2CA50] hover:text-[#F2CA50] flex items-center justify-center transition-colors cursor-pointer"
               >

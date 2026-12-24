@@ -1,10 +1,10 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
+  Maximize2,
   Scissors,
   Sparkles,
+  X,
 } from 'lucide-react';
 import {
   MENS_SERVICES,
@@ -24,6 +24,37 @@ interface ServiceRowProps {
   icon: 'men' | 'women';
   services: ServiceItem[];
   onSelectService: (bookingValue: string) => void;
+  onOpenVideo: (service: ServiceItem) => void;
+}
+
+function AutoPlayServiceVideo({ src, alt }: { src: string; alt: string }) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = true;
+    const playPromise = el.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Ignore browser autoplay restrictions
+      });
+    }
+  }, [src]);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      muted
+      autoPlay
+      loop
+      playsInline
+      preload="auto"
+      aria-label={alt}
+      className="w-full h-full object-cover object-top block"
+    />
+  );
 }
 
 function ServiceRow({
@@ -33,18 +64,22 @@ function ServiceRow({
   icon,
   services,
   onSelectService,
+  onOpenVideo,
 }: ServiceRowProps) {
-  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [failedIds, setFailedIds] = useState<string[]>([]);
 
-  const handleScroll = (direction: 'prev' | 'next') => {
-    const track = trackRef.current;
-    if (!track) return;
-    const step = Math.min(track.clientWidth * 0.85, 360);
-    track.scrollBy({
-      left: direction === 'prev' ? -step : step,
-      behavior: 'smooth',
-    });
+  const handleImageError = (serviceId: string) => {
+    setFailedIds((prev) => (prev.includes(serviceId) ? prev : [...prev, serviceId]));
   };
+
+  const filteredServices = services.filter(
+    (s) => Boolean(s.video) || !failedIds.includes(s.id)
+  );
+  const visibleServices = filteredServices.length > 0 ? filteredServices : services;
+  const resolvedCountLabel =
+    visibleServices.length === services.length
+      ? countLabel
+      : `${visibleServices.length} Services`;
 
   return (
     <div id={id} className="flex flex-col gap-6">
@@ -60,81 +95,100 @@ function ServiceRow({
           </h3>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="font-['Lato'] text-xs font-bold uppercase tracking-[0.06em] text-[#D0C5AF]">
-            {countLabel}
-          </span>
-          <div className="flex items-center gap-1.5" role="group" aria-label={`Scroll ${title}`}>
-            <button
-              type="button"
-              onClick={() => handleScroll('prev')}
-              aria-label={`Scroll ${title} left`}
-              className="w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#4D4635] bg-[#20201F] text-[#E5E2E1] hover:border-[#F2CA50] hover:text-[#F2CA50] flex items-center justify-center transition-colors duration-200 cursor-pointer"
-            >
-              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => handleScroll('next')}
-              aria-label={`Scroll ${title} right`}
-              className="w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#4D4635] bg-[#20201F] text-[#E5E2E1] hover:border-[#F2CA50] hover:text-[#F2CA50] flex items-center justify-center transition-colors duration-200 cursor-pointer"
-            >
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
+        <span className="font-['Lato'] text-xs font-bold uppercase tracking-[0.06em] text-[#D0C5AF]">
+          {resolvedCountLabel}
+        </span>
       </div>
 
-      <div
-        ref={trackRef}
-        className="gallery-scroll-track flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
-      >
-        {services.map((service) => (
-          <article
-            key={service.id}
-            className="shrink-0 w-72 sm:w-80 lg:w-[340px] snap-start group bg-[#20201F] border border-[#4D4635] rounded-md overflow-hidden flex flex-col justify-between transition-colors duration-200 hover:border-[#F2CA50]"
-          >
-            <div className="overflow-hidden bg-[#1C1B1B] aspect-[4/5]">
-              <SafeImage
-                src={service.image}
-                alt={service.alt}
-                fallbackLabel={service.title}
-                className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
+        {visibleServices.map((service) => {
+          const isVideoCard = Boolean(service.video);
 
-            <div className="p-6 flex flex-col justify-between gap-4 flex-1">
-              <div className="flex flex-col gap-2">
-                <h4 className="font-['Lato'] text-lg font-bold leading-[1.3] text-[#E5E2E1]">
-                  {service.title}
-                </h4>
-                <p className="font-['Lato'] text-xs text-[#99907C] tabular-nums">
-                  {service.duration}
-                </p>
-                <p className="font-['Lato'] text-sm leading-[1.6] text-[#D0C5AF]">
-                  {service.description}
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-[#4D4635]/60">
+          return (
+            <article
+              key={service.id}
+              onClick={isVideoCard ? () => onOpenVideo(service) : undefined}
+              className={`h-full group bg-[#20201F] border border-[#4D4635] rounded-md overflow-hidden flex flex-col justify-between transition-colors duration-200 hover:border-[#F2CA50] ${
+                isVideoCard ? 'cursor-pointer' : ''
+              }`}
+            >
+              {service.video ? (
                 <button
                   type="button"
-                  onClick={() => onSelectService(service.bookingValue)}
-                  className="inline-flex items-center gap-1.5 text-[#F2CA50] font-['Lato'] text-xs font-bold uppercase tracking-[0.06em] hover:underline cursor-pointer"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenVideo(service);
+                  }}
+                  aria-label={`Watch ${service.title} video`}
+                  className="relative overflow-hidden bg-[#1C1B1B] aspect-[4/5] w-full block text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2CA50]"
                 >
-                  <span>Book Service</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                  <AutoPlayServiceVideo src={service.video} alt={service.alt} />
+                  <span
+                    className="absolute right-3 bottom-3 w-9 h-9 rounded-full bg-[#1C1B1B]/85 border border-[#F2CA50]/60 text-[#F2CA50] flex items-center justify-center transition-transform duration-200 group-hover:scale-105"
+                    aria-hidden="true"
+                  >
+                    <Maximize2 className="w-4 h-4" />
+                  </span>
                 </button>
+              ) : (
+                <div className="overflow-hidden bg-[#1C1B1B] aspect-[4/5]">
+                  <SafeImage
+                    src={service.image}
+                    alt={service.alt}
+                    fallbackLabel={service.title}
+                    onLoadError={() => handleImageError(service.id)}
+                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+              )}
+
+              <div className="p-6 flex flex-col justify-between gap-4 flex-1">
+                <div className="flex flex-col gap-2">
+                  <h4 className="font-['Lato'] text-lg font-bold leading-[1.3] text-[#E5E2E1]">
+                    {service.title}
+                  </h4>
+                  <p className="font-['Lato'] text-xs text-[#99907C] tabular-nums">
+                    {service.duration}
+                  </p>
+                  <p className="font-['Lato'] text-sm leading-[1.6] text-[#D0C5AF]">
+                    {service.description}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-[#4D4635]/60">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectService(service.bookingValue);
+                    }}
+                    className="inline-flex items-center gap-1.5 text-[#F2CA50] font-['Lato'] text-xs font-bold uppercase tracking-[0.06em] hover:underline cursor-pointer"
+                  >
+                    <span>Book Service</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </div>
   );
 }
 
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
+  const [activeVideo, setActiveVideo] = useState<ServiceItem | null>(null);
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveVideo(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeVideo]);
+
   return (
     <section
       id="services"
@@ -163,6 +217,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
           icon="men"
           services={MENS_SERVICES}
           onSelectService={onSelectService}
+          onOpenVideo={setActiveVideo}
         />
 
         <ServiceRow
@@ -172,8 +227,55 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
           icon="women"
           services={WOMENS_SERVICES}
           onSelectService={onSelectService}
+          onOpenVideo={setActiveVideo}
         />
       </div>
+
+      {/* Service Video Lightbox */}
+      {activeVideo && activeVideo.video && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeVideo.title} Video Viewer`}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActiveVideo(null);
+          }}
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 md:p-8"
+        >
+          <div className="relative max-w-3xl w-full bg-[#1C1B1B] border border-[#F2CA50]/50 rounded-lg overflow-hidden flex flex-col">
+            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-[#4D4635]">
+              <div className="min-w-0">
+                <p className="font-['Lato'] text-sm sm:text-base font-bold text-[#E5E2E1] truncate">
+                  {activeVideo.title}
+                </p>
+                <p className="font-['Lato'] text-xs text-[#D0C5AF] truncate mt-0.5">
+                  {activeVideo.description}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveVideo(null)}
+                aria-label="Close service video viewer"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#2A2A2A] border border-[#4D4635] text-[#E5E2E1] hover:border-[#F2CA50] hover:text-[#F2CA50] transition-colors shrink-0 cursor-pointer"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="bg-[#0E0E0E] flex items-center justify-center p-4 max-h-[75vh] overflow-hidden">
+              <video
+                key={activeVideo.id}
+                src={activeVideo.video}
+                controls
+                autoPlay
+                loop
+                playsInline
+                className="max-h-[68vh] w-auto rounded-sm"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

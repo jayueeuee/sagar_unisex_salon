@@ -7,6 +7,7 @@ interface SafeImageProps {
   className?: string;
   fallbackLabel?: string;
   loading?: 'lazy' | 'eager';
+  onLoadError?: () => void;
 }
 
 function isAllowedImageSrc(value: string): boolean {
@@ -28,6 +29,7 @@ export function SafeImage({
   className = '',
   fallbackLabel,
   loading = 'lazy',
+  onLoadError,
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -58,7 +60,10 @@ export function SafeImage({
       alt={alt}
       loading={loading}
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={() => {
+        setFailed(true);
+        onLoadError?.();
+      }}
       className={className}
     />
   );

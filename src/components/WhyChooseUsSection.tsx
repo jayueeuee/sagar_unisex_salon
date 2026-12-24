@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Armchair, Gem, ShieldCheck, Sparkles } from 'lucide-react';
 import { WHY_CHOOSE_US, type WhyChooseItem } from '../data/salonData';
 import { SafeImage } from './SafeImage';
@@ -16,6 +17,15 @@ function PillarIcon({ icon }: { icon: WhyChooseItem['icon'] }) {
 }
 
 export function WhyChooseUsSection() {
+  const [failedIds, setFailedIds] = useState<string[]>([]);
+
+  const handleImageError = (id: string) => {
+    setFailedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  };
+
+  const filteredItems = WHY_CHOOSE_US.filter((item) => !failedIds.includes(item.id));
+  const visibleItems = filteredItems.length > 0 ? filteredItems : WHY_CHOOSE_US;
+
   return (
     <section
       id="why-us"
@@ -32,7 +42,7 @@ export function WhyChooseUsSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-          {WHY_CHOOSE_US.map((item) => (
+          {visibleItems.map((item) => (
             <article
               key={item.id}
               className="group h-full bg-[#1C1B1B] border border-[#4D4635] rounded-md overflow-hidden flex flex-col transition-colors duration-200 hover:border-[#F2CA50]"
@@ -42,6 +52,7 @@ export function WhyChooseUsSection() {
                   src={item.image}
                   alt={item.alt}
                   fallbackLabel={item.title}
+                  onLoadError={() => handleImageError(item.id)}
                   className="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
